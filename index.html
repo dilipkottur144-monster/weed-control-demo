@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FieldSight | Precision Weed Control Demo</title>
+  <meta name="description" content="A simulated precision-agriculture dashboard for field scouting and targeted weed-control planning." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FieldSight | Precision Weed Control Demo" />
+  <meta property="og:description" content="Explore a simulated field map, scouting indicators, and treatment planning dashboard." />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root{--ink:#172b24;--muted:#66796f;--bg:#f1f5ee;--green:#28734e;--line:#dce6da}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+    main{max-width:1000px;margin:auto;padding:25px 20px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{font-size:19px;font-weight:750}.badge{background:#fff0dd;color:#96562d;padding:7px 10px;border-radius:20px;font-size:11px;font-weight:700}
+    h1{font-size:clamp(36px,6vw,60px);line-height:1.04;margin:42px 0 8px;letter-spacing:0}.muted{color:var(--muted)}
+    button{border:0;border-radius:6px;padding:11px 15px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer}
+    button:focus-visible{outline:3px solid #a2bd4f;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+    .tile,.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:16px}.tile b{display:block;font-size:24px;margin-top:8px}
+    .layout{display:grid;grid-template-columns:1.4fr .8fr;gap:10px}.map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0}
+    .plot{min-height:54px;background:#e4eedb;border-radius:5px;padding:7px;font-size:11px;color:#52735a}.plot.hot{background:#f7e3cf;color:#985d33}
+    .notice{padding:12px;background:#f4f8e8;color:var(--green);min-height:50px}
+    @media(max-width:680px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.map{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body><main>
+  <header><b class="brand">▰ FieldSight</b><span class="badge">Simulation · sample data</span></header>
+  <h1>Field overview</h1><p class="muted">North farm · Block A · 18.4 ha</p>
+  <button id="scan">Run field scan</button>
+  <section class="grid" aria-label="Field metrics">
+    <div class="tile">Crop health<b id="health">94%</b></div><div class="tile">Weed pressure<b id="pressure">Low</b></div>
+    <div class="tile">Field blocks<b>06</b></div><div class="tile">Last scan<b id="time">08:42</b></div>
+  </section>
+  <section class="layout"><article class="panel"><div class="row"><b>Sample field plots</b><span class="muted">Green: healthy · Rust: scout</span></div><div id="map" class="map" aria-label="Sample field plots"></div></article>
+    <aside class="panel"><b>Recommended action</b><h2>Scout the east edge</h2><p class="muted">Two sample zones need a closer look before treatment.</p><div id="notice" class="notice" aria-live="polite">No equipment connected. Simulated planning view.</div></aside>
+  </section><p class="muted">Demo only · Sensor readings and maps are simulated.</p>
+</main><script>
+let scans=0;const map=document.querySelector('#map');
+for(let i=1;i<=24;i++){const plot=document.createElement('button');plot.className='plot'+([5,12,19].includes(i)?' hot':'');plot.textContent=`Plot ${i}`;plot.onclick=()=>{document.querySelector('#notice').textContent=`${plot.textContent} selected · ${plot.classList.contains('hot')?'scout recommended':'healthy sample'}`};map.append(plot)}
+document.querySelector('#scan').onclick=()=>{scans++;document.querySelector('#health').textContent=scans%2?'95%':'96%';document.querySelector('#pressure').textContent=scans%2?'Very low':'Low';document.querySelector('#time').textContent='Just now';document.querySelector('#notice').textContent='Scan complete · 24 sample plots reviewed. Results are simulated.'};
+</script></body></html>
